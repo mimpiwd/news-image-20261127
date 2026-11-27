@@ -1,4 +1,4 @@
-import { copyFileSync, mkdirSync, readFileSync, statSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -7,7 +7,11 @@ const source = join(root, "entry.png");
 const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 const target = join(outDir, "entry.png");
 
+if (!existsSync(source)) {
+  throw new Error(`entry.png not found at ${source}`);
+}
 const data = readFileSync(source);
+
 if (data.length > 1048576) {
   throw new Error(`entry.png is ${data.length} bytes, over the 1 MiB limit`);
 }
